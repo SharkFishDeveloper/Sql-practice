@@ -1,0 +1,9 @@
+DROP TABLE IF EXISTS sales;
+
+CREATE TABLE sales (
+    id INTEGER,
+    amount INTEGER
+);
+
+INSERT INTO sales VALUES
+(1,100),(2,200),(3,300);

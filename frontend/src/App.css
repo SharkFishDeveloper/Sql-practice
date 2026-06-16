@@ -1,0 +1,498 @@
+:root {
+  --bg-main: #f8fafc;
+  --bg-card: #ffffff;
+  --border-color: #e2e8f0;
+  --text-dark: #0f172a;
+  --text-muted: #64748b;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --success: #10b981;
+  --error: #ef4444;
+  --panel-head-bg: #f1f5f9;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-dark);
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-card);
+  padding: 0 24px;
+  height: 60px;
+  border-bottom: 1px solid var(--border-color);
+  z-index: 10;
+}
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.logo-icon {
+  font-size: 1.5rem;
+}
+.navbar h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+/* Run Button styling */
+.run-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--success);
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.run-btn:hover:not(:disabled) {
+  opacity: 0.9;
+}
+.run-btn:disabled {
+  background-color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+/* Main Core Layout Layout */
+.workspace {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Sidebar Questions Menu */
+.sidebar {
+  width: 280px;
+  background: var(--bg-card);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+.sidebar-title {
+  padding: 16px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-color);
+}
+.list-container {
+  overflow-y: auto;
+  flex: 1;
+}
+.question-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.question-item:hover {
+  background: var(--bg-main);
+}
+.question-item.active {
+  background: #eff6ff;
+  border-left: 4px solid var(--primary);
+}
+.q-badge {
+  background: var(--panel-head-bg);
+  padding: 2px 6px;
+  font-size: 0.75rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.question-item.active .q-badge {
+  background: var(--primary);
+  color: white;
+}
+
+/* IDE Split Workspace Zones */
+.editor-zone {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+}
+.workspace-split {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+.description-panel, .editor-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border-color);
+  overflow: hidden;
+}
+.panel-header {
+  background: var(--panel-head-bg);
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-color);
+}
+.panel-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+.question-title {
+  margin-bottom: 12px;
+  font-size: 2rem;
+  margin-left: 10px;
+}
+.question-text {
+  color: #334155;
+  line-height: 1.6;
+  margin-bottom: 24px;
+  margin-left: 20px;
+}
+.schema-info h4 {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.schema-info pre {
+  background: #1e293b;
+  color: #f8fafc;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  overflow-x: auto;
+}
+.editor-wrapper {
+  flex: 1;
+}
+
+/* Empty Workspace State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+}
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+/* Results Panel Zone Drawer */
+.results-zone {
+  flex: 1.2;
+  background: var(--bg-card);
+  border-left: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.result-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  padding: 20px;
+  text-align: center;
+}
+.result-panel-inner {
+  padding: 20px;
+}
+.status-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+.status-banner.passed {
+  background: #ecfdf5;
+  color: #065f46;
+}
+.status-banner.failed {
+  background: #fef2f2;
+  color: #991b1b;
+}
+.status-icon {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+.diff-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.diff-box pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 12px;
+  border-radius: 6px;
+  max-height: 200px;
+  overflow: auto;
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+.diff-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.diff-title.expected { color: var(--success); }
+.diff-title.actual { color: var(--error); }
+
+
+
+/* ─── Paste these additions into your App.css ─────────────────────────────────
+   These styles handle the resizable panel layout, drag handles, and
+   collapse/expand behaviour. They are purely additive — nothing below
+   overrides your existing rules unless you already have .resizable-* classes. */
+
+/* Wrapper that fills the space to the right of the sidebar */
+.resizable-area {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  height: 100%;
+}
+
+/* Flex row that holds all three panels + handles */
+.resizable-container {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ─── Individual Panel ──────────────────────────────────────────────────────── */
+.resizable-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  border-right: 1px solid #e5e7eb;
+  min-width: 0;
+  transition: background 0.15s;
+}
+
+.resizable-panel:last-child {
+  border-right: none;
+}
+
+.resizable-panel.panel-collapsed {
+  background: #f9fafb;
+}
+
+/* ─── Panel Header (always visible strip) ───────────────────────────────────── */
+.resizable-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  height: 36px;
+  min-height: 36px;
+  background: #f3f4f6;
+  border-bottom: 1px solid #e5e7eb;
+  user-select: none;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.panel-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b7280;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+/* Rotated label shown when panel is collapsed */
+.panel-label-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9ca3af;
+  margin-top: 8px;
+  white-space: nowrap;
+}
+
+/* ─── Collapse / Expand Button ──────────────────────────────────────────────── */
+.collapse-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  background: #fff;
+  color: #374151;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.collapse-btn:hover {
+  background: #e5e7eb;
+  border-color: #9ca3af;
+}
+
+/* ─── Panel Body ────────────────────────────────────────────────────────────── */
+.resizable-panel-body {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scrollable content inside description panel */
+.panel-scroll {
+  padding: 16px;
+  overflow-y: auto;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* ─── Drag Handle ───────────────────────────────────────────────────────────── */
+.drag-handle {
+  width: 5px;
+  min-width: 5px;
+  height: 100%;
+  background: transparent;
+  position: relative;
+  cursor: col-resize;
+  flex-shrink: 0;
+  z-index: 10;
+  transition: background 0.12s;
+}
+
+.drag-handle:hover,
+.drag-handle:active {
+  background: #6366f1; /* indigo accent — swap to match your brand colour */
+}
+
+/* Invisible wider hit-target centred on the 5px strip */
+.drag-handle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -4px;
+  width: 13px;
+  height: 100%;
+}
+
+/* ─── Workspace layout tweak ────────────────────────────────────────────────── */
+/* Make sure .workspace uses the full remaining height and doesn't clip */
+.workspace {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  height: calc(100vh - 48px); /* adjust 48px to match your navbar height */
+}
+
+
+.workspace {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Sidebar */
+
+.sidebar-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 14px 16px;
+
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.sidebar-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.drawer-btn {
+  width: 28px;
+  height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+
+  background: rgba(255,255,255,0.15);
+
+  backdrop-filter: blur(8px);
+
+  border-radius: 6px;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.drawer-btn:hover {
+  background: rgba(255,255,255,0.25);
+}
+.toggle-open {
+  left: 280px;
+}
+
+.toggle-closed {
+  left: 0;
+}
+
+/* Main content */
+
+.resizable-area {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
