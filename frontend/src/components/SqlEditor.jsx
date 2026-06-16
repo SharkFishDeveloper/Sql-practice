@@ -356,6 +356,7 @@ export default function SqlEditor({ value, onChange, questionId }) {
         renderLineHighlight: "line",
         scrollBeyondLastLine: false,
         tabSize: 2,
+        wordWrap:"on"
       }}
     />
   );
